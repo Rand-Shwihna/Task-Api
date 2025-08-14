@@ -1,0 +1,312 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(to bottom, #f5f7fa, #c3cfe2);
+}
+
+header {
+    width: 100%;
+    background: linear-gradient(90deg, #f9d423, #ff4e50);
+    color: #fff;
+    padding: 40px 0;
+}
+
+.header-content {
+    width: 100%; /*امتداد كامل داخل الهيدر */
+    margin: 0 auto; /* يوسّطه في المنتصف */
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* تمركز أفقي */
+    gap: 10px;
+    text-align: center;
+}
+header h1 {
+    color: #fff;
+    font-size: 2.5em;
+    text-shadow: 1px 1px 5px rgba(0,0,0,0.2);
+}
+header h2 {
+    font-size: 1.3em;
+    font-weight: 400;
+    margin-top: 10px;
+    color: rgba(255,255,255,0.9);
+}
+
+h3 {
+    text-align: center;
+    font-size: 1.5em;
+    margin-top: 30px;
+    color: #333;
+}
+header h1 , h2 ,h3 {
+    margin: 10px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+.products-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+
+
+.product-card {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    width: 250px;
+    height: 420px; /* زودنا الارتفاع قليلاً ليكون مريح */
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    transition: transform 0.2s ease;
+}
+
+.product-card:hover {
+    transform: scale(1.03);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    /* margin-bottom: 15px; */
+    background-color: #fff;
+  
+}
+
+.product-card h2 {
+    font-size: 1em;
+    font-weight: bold;
+    margin: 10px 0;
+    text-align: center;
+    flex-grow: 1;
+    color: #333;
+}
+
+.product-card h2 {
+    font-size: 1em;
+    font-weight: bold;
+    margin: 20px 0;
+    text-align: center;
+    color: #333;
+    /* flex-grow: 0;    */
+  /* هذا يحدد سطر واحد فقط مع ellipsis */
+    white-space: nowrap; /* يمنع الانتقال لسطر جديد */
+    overflow: hidden; /* يخفي الجزء الزائد */
+    text-overflow: ellipsis; /* يضيف النقاط الثلاثة */
+}
+.product-card p.price::after {
+    content: "$";
+    margin-right: 4px;
+}
+
+
+.product-card p.price {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: #28a745;
+    margin: 30px 0;
+    text-align: center;
+}
+
+.product-card button {
+    background: linear-gradient(45deg, #ff4e50, #f9d423);
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9em;
+    margin-top: auto;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.product-card button:hover {
+    background: linear-gradient(45deg, #f9d423, #ff4e50);
+    transform: scale(1.05);
+}
+
+.add-product-btn {
+    background: linear-gradient(45deg, #ff4e50, #f9d423);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.8); /* حدود خفيفة */
+    padding: 10px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* ظل خفيف */
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.add-product-btn .icon {
+    font-size: 1.2em;
+}
+
+.add-product-btn:hover {
+    background: linear-gradient(45deg, #f9d423, #ff4e50);
+    transform: scale(1.05);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2); /* زيادة الظل عند المرور */
+}
+
+.add-product-section {
+    background-color: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    padding: 20px;
+    max-width: 500px;
+    margin: 30px auto;
+}
+
+.add-product-section h3 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.add-product-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.add-product-form label {
+    font-weight: bold;
+    color: #333;
+}
+
+.add-product-form input,
+.add-product-form textarea,
+.add-product-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 1em;
+}
+
+.add-product-form input:focus,
+.add-product-form textarea:focus,
+.add-product-form select:focus {
+    border-color: #ff4e50;
+    outline: none;
+    box-shadow: 0 0 5px rgba(255,78,80,0.5);
+}
+
+.add-product-form button {
+    background: linear-gradient(45deg, #ff4e50, #f9d423);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1em;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-product-form button:hover {
+    background: linear-gradient(45deg, #f9d423, #ff4e50);
+    transform: scale(1.05);
+}
+/* === استعلامات الوسائط للتجاوب === */
+
+/* لأجهزة سطح المكتب الكبيرة */
+@media (min-width: 1200px) {
+ 
+    .products-container {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+
+/* للأجهزة المتوسطة (تابلت) */
+@media (min-width: 601px) and (max-width: 1200px) {
+    .products-container {
+        grid-template-columns: repeat(2, 1fr);
+        justify-content: center; /* توسيط الأعمدة */
+       
+    }
+    
+    .product-card {
+        max-width: 300px; /* عرض ثابت لكل بطاقة */
+        margin: 0 auto; /* توسيط البطاقة داخل العمود */
+    }
+      .add-product-btn {
+        width: auto ;                   /* لا نستخدم عرض كامل */
+        font-size: 1em ;
+        padding: 12px 18px ;
+        border-radius: 25px ;
+    }
+
+}
+
+
+
+@media (max-width: 600px) {
+    header {
+        font-size: 1.2em;
+        padding: 15px;
+    }
+    .products-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* توسيط البطاقات أفقياً */
+        gap: 15px; /* مسافة بين البطاقات */
+        padding: 0 10px; /* مسافة من الجانبين */
+    }
+
+    .product-card {
+   
+        width: 90%; /* عرض البطاقة 90% من الشاشة */
+        max-width: 350px; /* أقصى عرض */
+        text-align: center; /* توسيط النصوص داخل البطاقة */
+    }
+
+    .product-card img {
+        width: 100%;
+        height: auto; /* للحفاظ على النسبة */
+        max-height: 180px; /* تحديد أقصى ارتفاع */
+        object-fit: contain; /* ضمان عدم القص */
+    }
+
+    .product-card h2 {
+        width: 100%;
+        font-size: 1em;
+        white-space: nowrap ; /* سطر واحد */
+        overflow: hidden ;
+        text-overflow: ellipsis ;
+    }
+
+    .product-card p.price {
+        font-size: 1em;
+        text-align: center;
+    }
+
+    .product-card button {
+        font-size: 0.9em;
+        padding: 10px;
+    }
+     .add-product-btn { 
+        font-size: 0.9em ;
+        padding: 12px ;
+        justify-content: center ;
+        gap: 6px ;
+    }
+
+}
+
